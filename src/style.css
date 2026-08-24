@@ -563,6 +563,21 @@ body.cursor-hover .cursor-ring {
   background: #fff;
   padding: 2px;
 }
+.ge-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 22px;
+  padding: 0 7px;
+  background: #1a1a1a;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
 .status-panel {
   border-radius: var(--radius);
   padding: 0.4rem 1.2rem;
