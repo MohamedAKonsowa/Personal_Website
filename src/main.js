@@ -5,31 +5,7 @@ const finePointer = window.matchMedia("(pointer: fine)").matches;
 
 if (window.lucide) lucide.createIcons();
 
-/* ── Custom cursor ── */
-const cursorDot = document.getElementById("cursorDot");
-const cursorRing = document.getElementById("cursorRing");
-if (finePointer && !reduceMotion && cursorDot && cursorRing) {
-  document.body.classList.add("has-cursor");
-  let x = 0, y = 0, rx = 0, ry = 0;
-  window.addEventListener("mousemove", (e) => {
-    x = e.clientX;
-    y = e.clientY;
-    cursorDot.style.left = x + "px";
-    cursorDot.style.top = y + "px";
-  });
-  const tickCursor = () => {
-    rx += (x - rx) * 0.18;
-    ry += (y - ry) * 0.18;
-    cursorRing.style.left = rx + "px";
-    cursorRing.style.top = ry + "px";
-    requestAnimationFrame(tickCursor);
-  };
-  tickCursor();
-  document.querySelectorAll("a, button").forEach((el) => {
-    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
-    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
-  });
-}
+/* Custom cursor disabled — recruiters need a normal pointer. */
 
 /* ── Nav ── */
 const navbar = document.getElementById("navbar");
