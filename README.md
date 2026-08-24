@@ -1,17 +1,16 @@
-# Mohamed Konsowa — Software Engineer
+# Mohamed Konsowa, Software Engineer
 
-Personal portfolio for **Mohamed Konsowa**, a software engineer at the intersection of backend systems, cloud platforms, and AI.
+Portfolio of Mohamed Konsowa: backend systems, cloud platforms, and production AI.
 
 **Live site:** [mohamedakonsowa.github.io/Personal_Website](https://mohamedakonsowa.github.io/Personal_Website/)
 
 ## About
 
-I treat software engineering and AI as one job: microservice platforms, GCP/AWS infrastructure, agentic systems, and multimodal VR research (Terraform, FastAPI, PostgreSQL, MCP, RAG, Unreal). Dual degree — B.S. Computer Science & Engineering (UofL) and B.E. Artificial Intelligence Engineering (Alamein International University), GPA 3.94. Available for full-time SDE roles, August 2026.
+Software engineer shipping microservice platforms, GCP infrastructure, and agentic systems (Terraform, FastAPI, PostgreSQL, MCP, RAG). Dual degree: B.S. Computer Science and Engineering (University of Louisville) and B.E. Artificial Intelligence Engineering (Alamein International University), GPA 3.94. Available for full-time SDE roles, August 2026.
 
 ## Stack on this site
 
-- HTML, CSS, and vanilla JavaScript
-- Interactive skill map, platform topology, and command palette (`⌘K`)
+HTML, CSS, and vanilla JavaScript.
 
 ## Links
 
