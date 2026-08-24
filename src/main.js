@@ -82,11 +82,13 @@ const lines = [
   { html: '<span class="prompt">$</span> whoami' },
   { html: "mohamed.konsowa" },
   { html: '<span class="prompt">$</span> role --focus' },
-  { html: "backend · cloud · distributed systems" },
+  { html: "backend · cloud · ai systems" },
+  { html: '<span class="prompt">$</span> thesis' },
+  { html: "software + cloud + ai are intertwining" },
   { html: '<span class="prompt">$</span> status' },
   { html: '<span class="ok">AVAILABLE</span>  full-time SDE  ·  aug 2026' },
   { html: '<span class="prompt">$</span> stack --core' },
-  { html: "python  cpp  fastapi  gcp  terraform  postgres  mcp" },
+  { html: "python  fastapi  gcp  terraform  mcp  rag  pytorch  unreal" },
 ];
 
 async function typeTerminal() {
@@ -226,8 +228,12 @@ const skills = [
   { name: "PostgreSQL", orbit: "Data", blurb: "Cloud SQL for transactional platform state." },
   { name: "FAISS", orbit: "Data", blurb: "Vector search for low-latency RAG retrieval." },
   { name: "RAG", orbit: "AI", blurb: "Chunking, embeddings, and conversational retrieval." },
+  { name: "LangChain", orbit: "AI", blurb: "Agent and retrieval orchestration on top of real APIs." },
   { name: "PyTorch", orbit: "AI", blurb: "CV/NLP models — AMD detection, multimodal pipelines." },
   { name: "MCP", orbit: "AI", blurb: "Tool servers for calendar, filesystem, and APIs." },
+  { name: "Optuna", orbit: "AI", blurb: "Hyperparameter search — 15% recall lift on multimodal models." },
+  { name: "Unreal", orbit: "AI", blurb: "VR diagnostic environments with live model inference." },
+  { name: "n8n", orbit: "Backend", blurb: "Agent orchestration wired to REST and MCP tools." },
   { name: "MuleSoft", orbit: "Security", blurb: "Flex Gateway evaluation for MCP policy enforcement." },
 ];
 

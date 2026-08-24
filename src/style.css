@@ -418,7 +418,7 @@ body.cursor-hover .cursor-ring {
   font-size: 0.78rem;
   line-height: 1.7;
   padding: 1rem 1.1rem 1.2rem;
-  min-height: 168px;
+  min-height: 210px;
   color: #c6d0de;
   white-space: pre-wrap;
 }
@@ -907,7 +907,7 @@ body.cursor-hover .cursor-ring {
 .certs-grid,
 .awards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1rem;
 }
 .cert-card, .award-card {
