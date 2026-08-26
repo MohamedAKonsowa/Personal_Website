@@ -13,6 +13,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; color-scheme: light; }
+html.ink body {
+  filter: grayscale(1) contrast(1.08);
+}
 
 body {
   font-family: var(--serif);
@@ -134,6 +137,14 @@ figure { margin: 0; }
   text-transform: uppercase;
   color: var(--mute);
 }
+.wire-copy {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .kicker {
   font-family: var(--mono);
@@ -162,7 +173,17 @@ h1 .family {
   font-weight: 400;
   position: relative;
   z-index: 1;
+  isolation: isolate;
 }
+h1 .ghost {
+  position: absolute;
+  left: 0.05em;
+  top: 0.07em;
+  color: color-mix(in srgb, var(--stamp) 30%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+h1 .print { position: relative; z-index: 1; }
 
 .name-note {
   font-family: var(--mono);
@@ -182,13 +203,45 @@ h1 .family {
   width: min(300px, 32vw);
   z-index: 2;
 }
-.portrait img {
+.plate {
+  position: relative;
+}
+.plate img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 12%;
   filter: grayscale(0.18) contrast(1.06);
   border: 1px solid var(--ink);
+}
+.plate::before,
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../me.jpeg") 50% 12% / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.plate::before {
+  transform: translate(-5px, 1px);
+  filter: grayscale(1) sepia(1) hue-rotate(155deg) saturate(8);
+}
+.plate::after {
+  transform: translate(5px, -1px);
+  filter: grayscale(1) sepia(1) hue-rotate(-40deg) saturate(8);
+}
+.portrait:hover .plate::before,
+.portrait:hover .plate::after { opacity: 0.42; }
+.halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(28, 25, 21, 0.22) 0.55px, transparent 0.65px);
+  background-size: 3.5px 3.5px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 .stamp {
   position: absolute;
@@ -207,9 +260,10 @@ h1 .family {
   padding: 8px 10px;
   background: color-mix(in srgb, var(--bone) 78%, transparent);
   line-height: 1.25;
-  transition: rotate 0.2s ease;
+  transition: rotate 0.2s ease, transform 0.12s ease;
 }
 .stamp:hover { rotate: -3deg; }
+.stamp:active { transform: scale(0.92); }
 
 .deck {
   display: grid;
@@ -288,6 +342,14 @@ h1 .family {
   gap: 48px;
 }
 .log-prose p { margin-bottom: 16px; max-width: 40em; }
+.jump {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 28px;
+}
+.jump a { border-bottom: 1px solid var(--ink); text-decoration: none; }
 .log-prose .drop::first-letter {
   float: left;
   font-size: 3.6em;
@@ -481,6 +543,23 @@ h1 .family {
 }
 .blueprint-tip { margin-top: 12px; font-size: 16px; min-height: 1.4em; color: var(--mute); }
 
+.wanted {
+  margin-top: 48px;
+  border: 2px solid var(--ink);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.wanted h3 {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.wanted p { font-size: 17px; margin-bottom: 6px; }
+
 .notes-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -577,8 +656,9 @@ kbd {
   .folio-page { display: none; }
   body::before { display: none; }
   .page { padding: 16px 20px 64px; }
-  .running span:nth-child(2) { display: none; }
-  .wire span:nth-child(-n+2) { display: none; }
+  .running .loc { display: none; }
+  .wire span:nth-child(-n+2),
+  .wire-copy { display: none; }
   .pull { font-size: 22px; }
   .display { min-height: 0; }
   .portrait {
@@ -618,5 +698,9 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .toast,
-  .stamp { transition: none; }
+  .stamp,
+  .plate::before,
+  .plate::after { transition: none; }
+  .portrait:hover .plate::before,
+  .portrait:hover .plate::after { opacity: 0; }
 }
