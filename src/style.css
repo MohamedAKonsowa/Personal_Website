@@ -28,6 +28,23 @@ body {
 a { color: var(--ink); }
 a:hover { color: var(--stamp); }
 
+::selection {
+  background: var(--stamp);
+  color: var(--bone);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(28, 25, 21, 0.07);
+  pointer-events: none;
+  z-index: 1;
+}
+
 img { max-width: 100%; display: block; }
 button { font-family: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
 figure { margin: 0; }
@@ -106,6 +123,18 @@ figure { margin: 0; }
   text-underline-offset: 3px;
 }
 
+.wire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
 .kicker {
   font-family: var(--mono);
   font-size: 12px;
@@ -157,7 +186,7 @@ h1 .family {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 12%;
   filter: grayscale(0.18) contrast(1.06);
   border: 1px solid var(--ink);
 }
@@ -178,7 +207,9 @@ h1 .family {
   padding: 8px 10px;
   background: color-mix(in srgb, var(--bone) 78%, transparent);
   line-height: 1.25;
+  transition: rotate 0.2s ease;
 }
+.stamp:hover { rotate: -3deg; }
 
 .deck {
   display: grid;
@@ -257,6 +288,24 @@ h1 .family {
   gap: 48px;
 }
 .log-prose p { margin-bottom: 16px; max-width: 40em; }
+.log-prose .drop::first-letter {
+  float: left;
+  font-size: 3.6em;
+  font-weight: 600;
+  line-height: 0.85;
+  padding: 6px 10px 0 0;
+  color: var(--ink);
+}
+.pull {
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  max-width: 18em;
+  margin: 8px 0 28px;
+  padding-left: 16px;
+  border-left: 2px solid var(--stamp);
+}
 .log-facts dl { border-top: 1px solid var(--ink); }
 .log-facts div {
   display: flex;
@@ -378,7 +427,8 @@ h1 .family {
   letter-spacing: 0.08em;
   padding-top: 6px;
 }
-.issue-links a { border-bottom: 1px solid var(--ink); text-decoration: none; }
+.issue-list a { border-bottom: 1px solid var(--ink); text-decoration: none; }
+.issue-list li:hover h3 { color: var(--stamp); }
 
 .classified {
   display: grid;
@@ -465,6 +515,31 @@ kbd {
   padding: 0 5px;
 }
 
+.press-bar {
+  display: flex;
+  width: max-content;
+  margin-top: 16px;
+  border: 1px solid var(--ink);
+}
+.press-bar span { width: 28px; height: 12px; }
+.press-bar .c { background: #00a3e0; }
+.press-bar .m { background: #ec008c; }
+.press-bar .y { background: #ffe014; }
+.press-bar .k { background: var(--ink); }
+
+.folio-page {
+  position: fixed;
+  right: 28px;
+  bottom: 22px;
+  z-index: 8;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.folio-page b { color: var(--stamp); font-weight: 400; }
+
 .toast {
   position: fixed;
   bottom: 28px;
@@ -490,16 +565,21 @@ kbd {
   z-index: 6;
   pointer-events: none;
   background-image:
-    repeating-linear-gradient(to right, rgba(194, 59, 34, 0.22) 0 1px, transparent 1px 80px),
-    repeating-linear-gradient(to bottom, rgba(194, 59, 34, 0.12) 0 1px, transparent 1px 80px);
+    linear-gradient(to right, rgba(194, 59, 34, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(194, 59, 34, 0.1) 1px, transparent 1px);
+  background-size: calc(100vw / 12) 8px;
 }
 .grid-overlay[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .spine,
-  .reg { display: none; }
+  .reg,
+  .folio-page { display: none; }
+  body::before { display: none; }
   .page { padding: 16px 20px 64px; }
   .running span:nth-child(2) { display: none; }
+  .wire span:nth-child(-n+2) { display: none; }
+  .pull { font-size: 22px; }
   .display { min-height: 0; }
   .portrait {
     position: relative;
@@ -527,12 +607,16 @@ kbd {
   .reg,
   .grid-btn,
   .toast,
-  .grid-overlay { display: none !important; }
+  .grid-overlay,
+  .folio-page,
+  .wire { display: none !important; }
+  body::before { display: none; }
   body { background: #fff; }
   a { text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .toast { transition: none; }
+  .toast,
+  .stamp { transition: none; }
 }

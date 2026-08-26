@@ -43,8 +43,15 @@
         <span>Vol. 26 / No. 1</span>
         <span>Louisville, KY · Alexandria, EG</span>
         <span>Open August 2026</span>
-        <button type="button" class="grid-btn" id="gridBtn" title="Toggle layout grid">Press G for grid</button>
+        <button type="button" class="grid-btn" id="gridBtn" title="Toggle layout grid">G grid · P print</button>
       </div>
+      <p class="wire" aria-label="Dateline">
+        <span>38.25° N 85.76° W</span>
+        <span>31.20° N 29.92° E</span>
+        <span id="clockLou">SDF —:—</span>
+        <span id="clockAlx">ALY —:—</span>
+        <span id="copyPrinted">This copy</span>
+      </p>
 
       <p class="kicker">Software engineer · new-grad SDE</p>
       <div class="display">
@@ -91,7 +98,8 @@
       </header>
       <div class="log-grid">
         <div class="log-prose">
-          <p>I treat AI as infrastructure. A model is only useful if it sits behind real APIs, a gateway, a database, and a dashboard someone can page at 2am.</p>
+          <p class="drop">I treat AI as infrastructure. A model is only useful if it sits behind real APIs, a gateway, a database, and a dashboard someone can page at 2am.</p>
+          <blockquote class="pull">A model is only useful if it sits behind real APIs.</blockquote>
           <p>This year I work with <strong>GE Appliances</strong> through the <strong>HIVE AI Innovation Center</strong> at UofL: enterprise agent workflows on one side, Cloud Run, MCP auth, and Terraform monitoring on the other. Before that I built VR and multimodal systems at the Center for Human Systems Engineering, mentored NSF REU students, and turned a research codebase into microservices.</p>
           <p>2+2 dual degree: B.S. Computer Science &amp; Engineering at the University of Louisville, B.E. Artificial Intelligence Engineering at Alamein International University. GPA 3.94 at both. Dean’s List at UofL. Top of class at AIU for three years. Arabic native, English fluent.</p>
         </div>
@@ -341,19 +349,25 @@
         <div>
           <h3>Visual notes</h3>
           <p>Warm paper, hairline rules, numbered rows instead of a card grid: <a href="https://abdulkadersafi.com/blog/i-redesigned-my-portfolio-from-tech-dashboard-to-editorial" target="_blank" rel="noopener">Abdul Kader Safi</a> and <a href="https://styles.refero.design/style/0226e028-3cd3-440d-b469-ca459267161d" target="_blank" rel="noopener">Grafik</a>.</p>
-          <p>Press <kbd>G</kbd> for the layout grid: <a href="https://corentinbernadou.com" target="_blank" rel="noopener">Corentin Bernadou</a>.</p>
+          <p>Press <kbd>G</kbd> for the layout grid: <a href="https://corentinbernadou.com" target="_blank" rel="noopener">Corentin Bernadou</a>. Press <kbd>P</kbd> to print the sheet.</p>
           <p>Oversized name as architecture, portrait sitting on the type: <a href="https://daniellelevitt.com" target="_blank" rel="noopener">Danielle Levitt</a>.</p>
           <p>Rotated spine on the margin: <a href="https://styles.refero.design/style/2ab2f666-6da7-4cd8-bc91-52a28bd560ad" target="_blank" rel="noopener">Shelby Kay</a>.</p>
+          <p>Drop cap, pull quote, and folio numbers: magazine practice, including <a href="https://brandystewart.design/threshold-magazine-design" target="_blank" rel="noopener">THRESHOLD</a>.</p>
+          <p>CMYK bar: offset press sheets. Dual clocks and the fold are this desk.</p>
         </div>
         <div>
           <h3>Type</h3>
-          <p>Newsreader for the broadsheet. IBM Plex Mono for the running head, indices, and the stamp.</p>
+          <p>Newsreader 19 / 28.5 for the broadsheet. IBM Plex Mono 11 for the wire, indices, and the stamp. One accent: stamp red.</p>
           <p>© 2026 Mohamed Konsowa. One accent. No cards. No glow.</p>
+          <div class="press-bar" aria-hidden="true" title="Press sheet">
+            <span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
+  <p class="folio-page" id="folioPage" aria-hidden="true"><b>00</b> / 06</p>
   <div class="toast" id="toast" role="status"></div>
   <script src="src/main.js"></script>
 </body>
