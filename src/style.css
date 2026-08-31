@@ -199,7 +199,7 @@ h1 .print { position: relative; z-index: 1; }
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 12%;
+  object-position: 50% 30%;
   filter: grayscale(0.18) contrast(1.06);
   border: 1px solid var(--ink);
 }
@@ -208,7 +208,7 @@ h1 .print { position: relative; z-index: 1; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../me.jpeg") 50% 12% / cover no-repeat;
+  background: url("../me.jpeg") 50% 30% / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0;
   pointer-events: none;
