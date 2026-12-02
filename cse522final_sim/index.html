@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Two-Counter Café | CSE 522</title>
+  <link rel="stylesheet" href="cafe.css">
+  <script defer src="trace.js"></script>
+  <script defer src="cafe.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="kicker">CSE 522 / Part 3</p>
+        <h1>The Two-Counter Café</h1>
+        <p class="lede">Follow a dinner rush through a two-stage queueing network. Every order visits the web counter; 70% continue to the database kitchen.</p>
+      </div>
+      <dl class="run-label">
+        <div><dt>Arrivals</dt><dd>10,000</dd></div>
+        <div><dt>Warm-up orders</dt><dd>2,000</dd></div>
+        <div><dt>Python seed</dt><dd>42</dd></div>
+      </dl>
+    </header>
+
+    <section class="dispatch" aria-labelledby="floor-title">
+      <div class="dispatch-head">
+        <h2 id="floor-title">Service floor</h2>
+        <div class="view-buttons" role="group" aria-label="Simulation view">
+          <button id="show-cafe" aria-pressed="true">Animated café</button>
+          <button id="show-data" aria-pressed="false">Queue tables</button>
+        </div>
+        <span class="phase" id="phase" role="status">Loading trace…</span>
+      </div>
+      <figure id="cafe-view" class="cafe-view">
+        <svg id="room" viewBox="0 0 800 325" role="img" aria-labelledby="room-title room-desc">
+          <title id="room-title">Animated two-counter café</title>
+          <desc id="room-desc">Customers enter at left, queue at the blue web counter, then either exit directly or continue to the orange database kitchen before pickup.</desc>
+          <defs>
+            <pattern id="tiles" width="36" height="36" patternUnits="userSpaceOnUse">
+              <rect width="36" height="36" fill="#e4f0e9"/><path fill="#c6dfd1" d="M0 0h18v18H0zM18 18h18v18H18z"/>
+            </pattern>
+            <pattern id="awning" width="30" height="30" patternUnits="userSpaceOnUse">
+              <rect width="30" height="30" fill="#e9a988"/><path fill="#fff4d9" d="M0 0h15v30H0z"/>
+            </pattern>
+            <g id="guest">
+              <ellipse cx="0" cy="15" rx="10" ry="3" fill="#28493f" opacity=".24"/>
+              <path d="M-3 4l-2 10m8-10 2 10" stroke="#263e46" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-7 4v-8q7-6 14 0v8z" fill="currentColor"/>
+              <circle cy="-10" r="6" fill="#e6a472"/><path d="M-6-10q-1-9 6-8 6 0 6 7-5 1-9-3z" fill="#392e29"/>
+            </g>
+          </defs>
+          <rect width="800" height="325" fill="#fbedd7"/>
+          <rect y="157" width="800" height="168" fill="url(#tiles)"/>
+          <path d="M0 157h800" stroke="#b28d70" stroke-width="5"/>
+          <path d="M0 0h800v18H0z" fill="#244941"/>
+          <path d="M97 15v26m312-26v26m306-26v26" stroke="#8d654e" stroke-width="2"/>
+          <path d="M80 57l8-16h18l8 16zm312 0 8-16h18l8 16zm306 0 8-16h18l8 16z" fill="#e7a253"/>
+          <g stroke="#28493f" stroke-width="3">
+            <path d="M22 157V69h72v88" fill="#769c8b"/><rect x="30" y="78" width="55" height="52" rx="3" fill="#d4e6d4"/>
+            <path d="M57 79v51M31 104h53" fill="none"/><circle cx="77" cy="140" r="2" fill="#fff3d8"/>
+            <path d="M704 157V69h72v88" fill="#769c8b"/><rect x="712" y="78" width="55" height="52" rx="3" fill="#d4e6d4"/>
+            <path d="M739 79v51m-26-26h53" fill="none"/><circle cx="721" cy="140" r="2" fill="#fff3d8"/>
+          </g>
+          <g class="room-type" text-anchor="middle" fill="#244941">
+            <text x="58" y="179">Entry</text><text x="740" y="179">Pickup</text>
+          </g>
+          <rect x="183" y="48" width="152" height="37" rx="3" fill="#204c88"/>
+          <rect x="473" y="48" width="157" height="37" rx="3" fill="#933b19"/>
+          <g class="room-type" text-anchor="middle" fill="#fffdf5">
+            <text x="259" y="72">Web counter</text><text x="552" y="72">Database kitchen</text>
+          </g>
+          <path d="M462 91h179l-5 12H467z" fill="url(#awning)" stroke="#ad694d"/>
+          <g id="cashier">
+            <path d="M236 153v-14q22-20 44 0v14" fill="#204c88"/>
+            <circle cx="258" cy="123" r="12" fill="#bf7953"/>
+            <path d="M247 124q-7-12 5-15 16-5 19 12-11 0-15-6z" fill="#352a26"/>
+            <path d="M252 126h2m7 0h2" stroke="#372622" stroke-width="2" stroke-linecap="round"/>
+            <path class="arm" d="M274 140l16 7 8-5" fill="none" stroke="#bf7953" stroke-width="6" stroke-linecap="round"/>
+            <path class="prop" d="M299 137h9v7q-4 5-9 0zm9 1h4v4h-4" fill="#fffdf5" stroke="#204c88" stroke-width="1.5"/>
+          </g>
+          <g id="cook">
+            <path d="M530 153v-14q22-20 44 0v14" fill="#a8502a"/>
+            <circle cx="552" cy="123" r="12" fill="#e8b18c"/>
+            <path d="M542 119v-7q-8-7-2-11 5-5 9 0 5-8 10 0 10-3 9 7-1 4-6 5v6z" fill="#fffaf0" stroke="#ac7759" stroke-width="1.5"/>
+            <path d="M547 126h2m7 0h2" stroke="#372622" stroke-width="2" stroke-linecap="round"/>
+            <path class="arm" d="M568 140l17 7 8-9" fill="none" stroke="#e8b18c" stroke-width="6" stroke-linecap="round"/>
+            <path class="steam" d="M593 130q8-5 1-10m9 11q8-5 1-10" fill="none" stroke="#9b6141" stroke-width="2" stroke-linecap="round"/>
+            <path d="M587 137h26l-4 10h-18z" fill="#5f4840" stroke="#933b19" stroke-width="1.5"/>
+          </g>
+          <g stroke="#574b39" stroke-width="2">
+            <path d="M176 152h165v37H176z" fill="#7694ba"/><rect x="168" y="149" width="181" height="9" rx="4" fill="#ddab80"/>
+            <path d="M469 152h165v37H469z" fill="#d8946f"/><rect x="461" y="149" width="181" height="9" rx="4" fill="#ddab80"/>
+          </g>
+          <path d="M62 202h186m26 0h266m25 0h167M267 212q20 79 130 79h238q60 0 93-75" fill="none" stroke="#698b7d" stroke-width="2" stroke-dasharray="6 6"/>
+          <g class="room-type" text-anchor="middle" fill="#244941">
+            <text class="room-route" x="403" y="183">70% → kitchen</text><text x="490" y="314">30% direct exit</text>
+            <text id="scene-web-count" x="256" y="268">0 waiting</text><text id="scene-db-count" x="550" y="268">0 waiting</text>
+          </g>
+          <g id="guests" aria-hidden="true"></g>
+        </svg>
+        <figcaption><span id="scene-status">Both counters idle.</span><span>Blue: measured orders · Gray: warm-up orders</span></figcaption>
+        <p class="floor-note">The walk illustrates a web-to-kitchen handoff. In the model, routing is instantaneous.</p>
+      </figure>
+      <div id="data-view" hidden>
+      <div class="floor">
+        <div class="source">
+          <img src="assets/door-open.svg" width="28" height="28" alt="">
+          <span class="overline">Entrance</span>
+          <strong id="arrived">0</strong>
+          <span>arrivals</span>
+          <small>Poisson · 8/s</small>
+        </div>
+        <section class="station web" aria-labelledby="web-title">
+          <div class="station-top">
+            <span class="stamp"><img src="assets/coffee.svg" width="23" height="23" alt=""></span>
+            <div><h3 id="web-title">Web counter</h3><small>M/M/1 FIFO · 12.5 jobs/s</small></div>
+          </div>
+          <div class="service"><span>In service</span><button id="web-serving" disabled>Idle</button></div>
+          <div class="service-track" aria-hidden="true"><i id="web-progress"></i></div>
+          <div class="queue-head"><span>Waiting · next first</span><strong id="web-count">0</strong></div>
+          <div id="web-queue" class="tickets"></div>
+        </section>
+        <div class="route"><strong>70%</strong><span aria-hidden="true">→<i id="handoff"></i></span><small>to kitchen</small></div>
+        <section class="station db" aria-labelledby="db-title">
+          <div class="station-top">
+            <span class="stamp"><img src="assets/cooking-pot.svg" width="23" height="23" alt=""></span>
+            <div><h3 id="db-title">Database kitchen</h3><small>M/M/1 FIFO · 10 jobs/s</small></div>
+          </div>
+          <div class="service"><span>In service</span><button id="db-serving" disabled>Idle</button></div>
+          <div class="service-track" aria-hidden="true"><i id="db-progress"></i></div>
+          <div class="queue-head"><span>Waiting · next first</span><strong id="db-count">0</strong></div>
+          <div id="db-queue" class="tickets"></div>
+        </section>
+        <div class="outlet direct"><span>↳ 30% exit after web</span><strong id="direct">0</strong></div>
+        <div class="outlet via"><span>↳ Exit after database</span><strong id="via">0</strong></div>
+      </div>
+      <p class="floor-note"><span class="swatch"></span> Gray tickets arrived during warm-up. Select any ticket to inspect its waits and service times.</p>
+      </div>
+      <div class="transport">
+        <div class="controls" role="group" aria-label="Playback controls">
+          <button id="play" class="primary">Play</button>
+          <button id="step">Next event</button>
+          <button id="start">Reset</button>
+          <button id="measure">Skip warm-up</button>
+          <button id="end">Finish run</button>
+          <label class="speed">Speed
+            <select id="speed">
+              <option value="0.035">0.035× · Walking pace</option>
+              <option value="0.08" selected>0.08× · Café pace</option>
+              <option value="0.2">0.2×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1">1×</option>
+              <option value="10">10×</option>
+              <option value="100">100×</option>
+            </select>
+          </label>
+        </div>
+        <label class="seek-label" for="seek">Run timeline <output id="clock">0.000 s</output></label>
+        <input id="seek" type="range" min="0" max="1" step="any" value="0">
+        <div class="seek-labels"><span>Doors open</span><span>Warm-up boundary at <span id="boundary">—</span></span><span>Last departure</span></div>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="receipt" aria-labelledby="score-title">
+        <h2 id="score-title">Shift scorecard</h2>
+        <p id="sample">Waiting for the measured run.</p>
+        <table>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Observed</th><th scope="col">Theory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mean system time</th><td id="mean">—</td><td>381.31 ms</td></tr>
+            <tr><th scope="row">Web utilization</th><td id="web-util">—</td><td>64.00%</td></tr>
+            <tr><th scope="row">Database utilization</th><td id="db-util">—</td><td>56.00%</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">System time includes waiting and service. Warm-up jobs do not enter that mean, but their service counts toward utilization if it overlaps the window. This replay measures through the final departure, including the drain after arrivals stop.</p>
+        <figure class="history">
+          <figcaption><strong>Queue history</strong> <span>Last 12 simulated seconds</span></figcaption>
+          <svg id="history" viewBox="0 0 280 66" preserveAspectRatio="none" role="img" aria-label="Recent web and database queue lengths">
+            <path class="history-grid" d="M0 8H280 M0 34H280 M0 60H280"/>
+            <path id="web-path" class="web-path"/>
+            <path id="db-path" class="db-path"/>
+          </svg>
+          <p><span class="chart-web">Web</span> <span class="chart-db">Database</span> <span id="history-scale">0–1 waiting</span></p>
+        </figure>
+      </section>
+      <section class="ledger" aria-labelledby="log-title">
+        <h2 id="log-title">Order log</h2>
+        <form id="inspect-form">
+          <label for="order">Order #</label>
+          <input id="order" type="number" min="1" max="10000" required value="1">
+          <button>Inspect</button>
+        </form>
+        <p id="detail" class="detail" role="status">Select an order to see its full recorded journey.</p>
+        <ol id="log" aria-label="Most recent events"></ol>
+      </section>
+    </div>
+    <footer><span>Exact replay of <code>queue_network_sim.py</code>. Playback controls do not change the model or draw new samples.</span>
+      <span>Art assets: <a href="assets/lucide-LICENSE.txt">Lucide icons</a> and <a href="assets/fraunces-OFL.txt">Fraunces</a>.</span>
+    </footer>
+    <noscript>This replay requires JavaScript.</noscript>
+  </main>
+</body>
+</html>
