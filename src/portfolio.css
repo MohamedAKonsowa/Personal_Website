@@ -132,6 +132,11 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-r
   .hero, .section, .contact { padding-block: 1rem; }
   .hero { grid-template-columns: 1fr 10rem; }
   .hero h1, h2 { font-size: 2.5rem; }
-  .hero-actions, .site-header, .contact-main .button, .portrait-route, .skip-link { display: none; }
+  .hero-actions, .site-header, .portrait-route, .skip-link { display: none; }
+  .contact-main .button { display: block; min-height: auto; padding: 0; background: none; color: #111; }
+  .contact-links { display: block; }
+  .contact-links nav { display: block; }
+  .contact-links a { display: block; min-height: auto; }
+  .contact a[href^="https://"]::after, .contact a[href^="mailto:"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
   article, .background-grid > div { break-inside: avoid; }
 }
