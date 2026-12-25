@@ -1,0 +1,24 @@
+# Mohamed Konsowa
+
+> Software engineer with hands-on experience in backend services, cloud infrastructure, AI platform engineering, and applied machine learning research. Also known as Mohamed Konswa.
+
+Mohamed’s strongest fit is for backend, platform, and applied AI engineering roles that combine software delivery with infrastructure or research. At the University of Louisville’s HIVE AI Innovation Center, he contributed JWT verification for an MCP server template and built Terraform monitoring across development, QA, and production. In a GE Appliances collaboration through HIVE, he prototyped enterprise agent integrations and evaluated API gateway and authorization controls.
+
+At the Center for Human Systems Engineering, he connected VR eye tracking and audio to live model inference for dementia-assessment research, helped collect data from more than 50 participants, and mentored five NSF REU students. He is pursuing an M.S. in Computer Science at Louisville after a dual undergraduate program in Computer Science & Engineering and Artificial Intelligence Engineering. His Louisville undergraduate GPA was 3.94/4.00. He was an Egyptian Collegiate Programming Contest finalist in 2022 and 2023.
+
+## Portfolio and résumé
+
+- [Portfolio and contact](https://www.mohamedkonsowa.com/): Selected work, career history, education, and public contact links.
+- [Experience](https://www.mohamedkonsowa.com/#index): HIVE, GE Appliances collaboration, and human systems research.
+- [Résumé](https://www.mohamedkonsowa.com/Mohamed_Konsowa_Resume.pdf): Public résumé PDF.
+- [GitHub](https://github.com/MohamedAKonsowa): Public code and project repositories.
+- [LinkedIn](https://www.linkedin.com/in/mohamed-konsowa-947709261): Professional profile.
+
+## Selected projects
+
+- [RagyVerse backend](https://github.com/MohamedAKonsowa/RagyVerseFastBackend): FastAPI document Q&A backend with ingestion, embeddings, and FAISS retrieval.
+- [Agentic Web App Generator source](https://github.com/MohamedAKonsowa/geappliances-ai-tool-prototype): GE Appliances collaboration prototype for agent-based planning and code generation. Source only; no hosted generator demo.
+- [Driver Gaze Training](https://github.com/MohamedAKonsowa/DrivingGazeTraining): Scene-aware driver gaze prediction and scoring.
+- MCP Tool Integration Service: Common interface for calendar, filesystem, and external API tools.
+- Scylla: VAE-LSTM and VAE-CNN models for anomaly detection in logs and metrics.
+- Retinal Image Classification: ResNet50 capstone on detecting signs of age-related macular degeneration.
