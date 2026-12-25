@@ -45,8 +45,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-r
 
 .hero { display: grid; grid-template-columns: 1.41fr 1fr; align-items: center; gap: clamp(1.5rem, 5.6vw, 5rem); padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
 .hero-role { color: var(--blue); font-size: 1.1rem; font-weight: 700; margin-top: 1.05rem; }
-.hero h1 { font-size: clamp(3.6rem, 8.4vw, 6rem); font-weight: 780; line-height: .9; letter-spacing: -.04em; }
-.intro-text { max-width: 47ch; color: var(--muted); margin-top: .4rem; font-size: clamp(1rem, 1.5vw, 1.17rem); line-height: 1.55; text-wrap: pretty; }
+.hero h1 { font-size: clamp(3.6rem, 7.8vw, 5.65rem); font-weight: 750; line-height: .97; letter-spacing: -.032em; }
+.intro-text { max-width: 47ch; color: var(--muted); margin-top: .6rem; font-size: clamp(1rem, 1.5vw, 1.17rem); line-height: 1.55; text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.15rem; margin-top: 1.2rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem .95rem; color: var(--paper); background: var(--ink); text-decoration: none; font-weight: 700; font-size: .92rem; border-radius: .35rem; }
 .button:hover { background: var(--blue); }
@@ -115,7 +115,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-r
   .shell { width: min(100% - 2rem, 72rem); }
   .hero { grid-template-columns: 1fr; padding-block: 2.6rem 2.1rem; gap: 1.8rem; }
   .hero h1 { font-size: clamp(3.35rem, 12vw, 5rem); }
-  .hero-portrait { justify-self: start; width: min(100%, 15rem); }
+  .hero-portrait { justify-self: start; width: min(100%, 16rem); }
   .portrait-mat img { aspect-ratio: 1.33; object-position: center 37%; }
   .background-grid, .project-list article { grid-template-columns: 1fr; }
 }
